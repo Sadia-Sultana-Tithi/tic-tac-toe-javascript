@@ -3,31 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tic-Tac-Toe Game</title>
+    <meta name="description" content="Two-player Tic Tac Toe in vanilla JavaScript, HTML and CSS." />
+    <title>Tic Tac Toe</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="msg-container hide">
-      <p id="msg">Winner</p>
-      <button id="new-btn">New Game</button>
-    </div>
     <main>
       <h1>Tic Tac Toe</h1>
-      <div class="container">
-        <div class="game">
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-          <button class="box"></button>
-        </div>
+
+      <section class="scoreboard" aria-label="Score">
+        <div class="score" id="score-x"><span class="mark x">X</span><span class="points" id="points-x">0</span></div>
+        <div class="score" id="score-draw"><span class="mark">Draws</span><span class="points" id="points-draw">0</span></div>
+        <div class="score" id="score-o"><span class="mark o">O</span><span class="points" id="points-o">0</span></div>
+      </section>
+
+      <p id="status" class="status" aria-live="polite">Player <span class="x">X</span>'s turn</p>
+
+      <div class="game" role="grid" aria-label="Tic Tac Toe board">
+        <button class="box" data-index="0" aria-label="Row 1, column 1"></button>
+        <button class="box" data-index="1" aria-label="Row 1, column 2"></button>
+        <button class="box" data-index="2" aria-label="Row 1, column 3"></button>
+        <button class="box" data-index="3" aria-label="Row 2, column 1"></button>
+        <button class="box" data-index="4" aria-label="Row 2, column 2"></button>
+        <button class="box" data-index="5" aria-label="Row 2, column 3"></button>
+        <button class="box" data-index="6" aria-label="Row 3, column 1"></button>
+        <button class="box" data-index="7" aria-label="Row 3, column 2"></button>
+        <button class="box" data-index="8" aria-label="Row 3, column 3"></button>
       </div>
-      <button id="reset-btn">Reset Game</button>
+
+      <div class="controls">
+        <button id="new-round-btn" class="btn">New Round</button>
+        <button id="reset-btn" class="btn btn-secondary">Reset Scores</button>
+      </div>
     </main>
+
+    <div class="msg-container hide" role="dialog" aria-modal="true" aria-labelledby="msg">
+      <div class="msg-card">
+        <p id="msg"></p>
+        <button id="new-btn" class="btn">Play Again</button>
+      </div>
+    </div>
+
     <script src="app.js"></script>
   </body>
 </html>

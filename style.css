@@ -1,78 +1,171 @@
+:root {
+  --bg: #2f4156;
+  --tile: #ffffc7;
+  --x: #b0413e;
+  --o: #2f6f8f;
+  --dark: #191913;
+  --win: #c8e6a0;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-  }
-  
-  body {
-    background-color: #2f4156;
-    text-align: center;
-  }
-  h1{
-    margin-top: 15px;
-    color: white;
-  }
-  
-  .container {
-    height: 70vh;
-    display: flex;
-  
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .game {
-    height: 60vmin;
-    width: 60vmin;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5vmin;
-  }
-  
-  .box {
-    height: 18vmin;
-    width: 18vmin;
-    border-radius: 1rem;
-    border: none;
-    box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
-    font-size: 8vmin;
-    color: #b0413e;
-    background-color: #ffffc7;
-  }
-  
-  #reset-btn {
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #191913;
-    color: #fff;
-    border-radius: 1rem;
-    border: none;
-  }
-  
-  #new-btn {
-    padding: 1rem;
-    font-size: 1.25rem;
-    background-color: #191913;
-    color: #fff;
-    border-radius: 1rem;
-    border: none;
-  }
-  
-  #msg {
-    color: #ffffc7;
-    font-size: 5vmin;
-  }
-  
-  .msg-container {
-    height: 100vmin;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    gap: 4rem;
-  }
-  
-  .hide {
-    display: none;
-  }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem 1rem 2rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.05em;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  min-width: 5.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.score.active {
+  border-color: var(--tile);
+}
+
+.score .mark {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.score .points {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.x { color: var(--x); }
+.o { color: var(--o); }
+.score .x, .status .x { color: #ff8a80; }
+.score .o, .status .o { color: #8fd3f4; }
+
+.status {
+  font-size: 1.15rem;
+  min-height: 1.5em;
+}
+
+.game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5vmin;
+  width: min(60vmin, 420px);
+  aspect-ratio: 1;
+}
+
+.box {
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+  background-color: var(--tile);
+  font-size: min(9vmin, 4rem);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.2s;
+}
+
+.box:hover:not(:disabled) {
+  transform: scale(1.04);
+}
+
+.box:focus-visible,
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.box:disabled {
+  cursor: default;
+}
+
+.box.win {
+  background-color: var(--win);
+  animation: pulse 0.6s ease-in-out 2;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.08); }
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.85rem 1.4rem;
+  font-size: 1.1rem;
+  background-color: var(--dark);
+  color: #fff;
+  border-radius: 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.msg-container {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(20, 30, 42, 0.75);
+}
+
+.msg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.5rem 3rem;
+  border-radius: 1.25rem;
+  background: var(--bg);
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
+}
+
+#msg {
+  color: var(--tile);
+  font-size: clamp(1.5rem, 5vmin, 2.5rem);
+  font-weight: 700;
+}
+
+#msg .x { color: #ff8a80; }
+#msg .o { color: #8fd3f4; }
+
+.hide {
+  display: none;
+}
